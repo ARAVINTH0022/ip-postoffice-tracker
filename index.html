@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Retrieve and display user location, Google Map, Timezone, and local post offices using Client IP Address and Pincode API.">
+    <title>IP Address Tracker & Post Office Lookup</title>
+    <!-- FontAwesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="main-container">
+        
+        <!-- SCREEN 1: LANDING HERO VIEW -->
+        <section id="screen-1" class="screen-hero active">
+            <div class="hero-card">
+                <div class="ip-header">
+                    <h1>MY Public IP Address : <span id="user-ip" class="ip-highlight">Loading...</span></h1>
+                </div>
+                <button id="get-started-btn" class="btn-primary" onclick="showLocationDetails()">
+                    <span>Get Started</span> <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- SCREEN 2: LOCATION DETAILS & POST OFFICE FINDER -->
+        <section id="screen-2" class="screen-details" style="display: none;">
+            
+            <!-- IP Header Banner -->
+            <div class="details-header">
+                <h2>IP Address: <span id="display-ip" class="ip-highlight">0.0.0.0</span></h2>
+            </div>
+
+            <!-- User Geographical & Timezone Info Grid -->
+            <div class="info-grid-container">
+                <div class="info-column">
+                    <div class="info-item"><strong>Lat :</strong> <span id="info-lat">-</span></div>
+                    <div class="info-item"><strong>Long :</strong> <span id="info-long">-</span></div>
+                </div>
+
+                <div class="info-column">
+                    <div class="info-item"><strong>City :</strong> <span id="info-city">-</span></div>
+                    <div class="info-item"><strong>Region :</strong> <span id="info-region">-</span></div>
+                </div>
+
+                <div class="info-column">
+                    <div class="info-item"><strong>Organisation :</strong> <span id="info-org">-</span></div>
+                    <div class="info-item"><strong>Hostname :</strong> <span id="info-hostname">-</span></div>
+                </div>
+            </div>
+
+            <!-- Map Location Container -->
+            <div class="map-section">
+                <h3 class="section-title"><i class="fa-solid fa-map-location-dot"></i> Your Location on Google Maps</h3>
+                <div class="map-frame-wrapper">
+                    <iframe id="map-iframe" src="" width="100%" height="350" frameborder="0" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <!-- Timezone & Pincode Meta Section -->
+            <div class="meta-info-container">
+                <h3 class="section-title"><i class="fa-solid fa-clock"></i> Timezone & Location Meta</h3>
+                
+                <div class="meta-grid">
+                    <div class="meta-item"><strong>Timezone :</strong> <span id="info-timezone">-</span></div>
+                    <div class="meta-item"><strong>Date & Time :</strong> <span id="info-datetime">-</span></div>
+                    <div class="meta-item"><strong>Pincode :</strong> <span id="info-pincode">-</span></div>
+                    <div class="meta-item"><strong>Message :</strong> <span id="pincode-count-msg">Fetching post offices...</span></div>
+                </div>
+            </div>
+
+            <!-- Post Offices Section -->
+            <div class="post-office-section">
+                <div class="post-office-header">
+                    <h3 class="section-title"><i class="fa-solid fa-building-flag"></i> Post Offices Nearby</h3>
+                    
+                    <!-- Search Box Filter -->
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="postOfficeSearch" placeholder="Filter post offices by name or branch..." onkeyup="filterPostOffices()" />
+                    </div>
+                </div>
+
+                <!-- Post Offices Grid -->
+                <div id="post-offices-grid" class="post-offices-grid">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
